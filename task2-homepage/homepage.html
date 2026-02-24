@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Facebook</title>
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css"/>
+  <!-- Font Awesome for proper icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #f0f2f5;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      color: #1c1e21;
+    }
+
+    /* ============================================================
+       NAVBAR
+    ============================================================ */
+    .fb-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 56px;
+      background: #fff;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      z-index: 300;
+      gap: 8px;
+    }
+
+    /* Left */
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 260px;
+    }
+
+    .fb-logo {
+      width: 40px; height: 40px;
+      background: #1877f2;
+      border-radius: 50%;
+      color: #fff;
+      font-size: 24px;
+      font-weight: 900;
+      font-family: Georgia, serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .nav-search {
+      display: flex;
+      align-items: center;
+      background: #f0f2f5;
+      border-radius: 20px;
+      padding: 8px 14px;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .nav-search i { color: #65676b; font-size: 14px; }
+
+    .nav-search span {
+      font-size: 15px;
+      color: #65676b;
+      white-space: nowrap;
+    }
+
+    /* Center */
+    .nav-center {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .nav-btn {
+      width: 112px;
+      height: 48px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: #65676b;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+      position: relative;
+      text-decoration: none;
+    }
+
+    .nav-btn:hover { background: #f0f2f5; color: #1877f2; }
+
+    .nav-btn.active {
+      color: #1877f2;
+      border-bottom: 3px solid #1877f2;
+      border-radius: 8px 8px 0 0;
+    }
+
+    /* Right */
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 260px;
+      justify-content: flex-end;
+    }
+
+    .nav-circle-btn {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: #e4e6eb;
+      border: none;
+      cursor: pointer;
+      color: #1c1e21;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+      text-decoration: none;
+      position: relative;
+    }
+
+    .nav-circle-btn:hover { background: #d8dadf; color: #1c1e21; }
+
+    .notif-wrap { position: relative; }
+
+    .notif-badge {
+      position: absolute;
+      top: -3px; right: -3px;
+      background: #e41e3f;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 10px;
+      padding: 1px 5px;
+      min-width: 18px;
+      text-align: center;
+      border: 2px solid #fff;
+      line-height: 15px;
+    }
+
+    .user-avatar-nav {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      /* Real photo - young man */
+      background: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face') center/cover;
+      cursor: pointer;
+      border: 2px solid #e4e6eb;
+    }
+
+    /* ============================================================
+       PAGE LAYOUT
+    ============================================================ */
+    .page-body {
+      padding-top: 56px;
+      display: grid;
+      grid-template-columns: 280px 1fr 320px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* ============================================================
+       LEFT SIDEBAR
+    ============================================================ */
+    .left-sidebar {
+      padding: 8px 8px;
+      position: sticky;
+      top: 56px;
+      height: calc(100vh - 56px);
+      overflow-y: auto;
+    }
+    .left-sidebar::-webkit-scrollbar { width: 0; }
+
+    /* User row */
+    .sb-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s;
+      margin-bottom: 2px;
+    }
+    .sb-user:hover { background: #e4e6eb; }
+
+    .sb-user-avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face') center/cover;
+      flex-shrink: 0;
+    }
+
+    .sb-user-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1c1e21;
+    }
+
+    /* Sidebar nav item */
+    .sb-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s;
+      text-decoration: none;
+      color: #1c1e21;
+      margin-bottom: 2px;
+    }
+    .sb-item:hover { background: #e4e6eb; color: #1c1e21; }
+
+    .sb-icon {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    /* Icon background colors - matching real Facebook */
+    .ic-blue   { background: #e7f3ff; color: #1877f2; }
+    .ic-gray   { background: #e4e6eb; color: #65676b; }
+    .ic-red    { background: #fde8ea; color: #e41e3f; }
+    .ic-green  { background: #e2f5e2; color: #42b72a; }
+    .ic-purple { background: #f0e6ff; color: #7b40f2; }
+    .ic-orange { background: #fff3e0; color: #f77f00; }
+    .ic-teal   { background: #e0f7fa; color: #00acc1; }
+    .ic-yellow { background: #fffde7; color: #f9a825; }
+
+    .sb-label { font-size: 15px; font-weight: 500; }
+
+    .sb-see-more {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      color: #65676b;
+      font-size: 15px;
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+    .sb-see-more:hover { background: #e4e6eb; }
+
+    .sb-see-more-icon {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: #e4e6eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: #1c1e21;
+    }
+
+    .sb-divider {
+      border: none;
+      border-top: 1px solid #e4e6eb;
+      margin: 8px 0;
+    }
+
+    .sb-section-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #65676b;
+      padding: 6px 10px;
+    }
+
+    .sb-footer {
+      padding: 8px 10px;
+      font-size: 11px;
+      color: #8a8d91;
+      line-height: 2;
+    }
+    .sb-footer a { color: #8a8d91; text-decoration: none; margin-right: 4px; }
+    .sb-footer a:hover { text-decoration: underline; }
+
+    /* ============================================================
+       CENTER FEED
+    ============================================================ */
+    .center-feed {
+      padding: 24px 8px;
+      max-width: 680px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* --- STORIES --- */
+    .stories-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+    }
+    .stories-row::-webkit-scrollbar { display: none; }
+
+    .story-card {
+      width: 112px;
+      height: 196px;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      flex-shrink: 0;
+      position: relative;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+    }
+
+    /* Create story */
+    .story-create {
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .story-create-photo {
+      flex: 1;
+      /* Real photo background for create story */
+      background: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=112&h=130&fit=crop&crop=face') center/cover;
+    }
+
+    .story-create-btn-wrap {
+      padding: 6px;
+      text-align: center;
+      background: #fff;
+    }
+
+    .story-plus {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: #1877f2;
+      color: #fff;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: -18px auto 6px;
+      border: 3px solid #fff;
+      font-weight: 700;
+    }
+
+    .story-create-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #1c1e21;
+    }
+
+    /* Real story cards with photos */
+    .story-real {
+      position: relative;
+    }
+
+    .story-bg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .story-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.45) 100%);
+    }
+
+    .story-avatar-ring {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: 3px solid #1877f2;
+      object-fit: cover;
+    }
+
+    .story-name {
+      position: absolute;
+      bottom: 10px;
+      left: 8px;
+      right: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+    }
+
+    /* --- POST BOX --- */
+    .post-box {
+      background: #fff;
+      border-radius: 8px;
+      padding: 12px 16px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+      margin-bottom: 16px;
+    }
+
+    .post-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .post-user-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face') center/cover;
+      flex-shrink: 0;
+    }
+
+    .post-input {
+      flex: 1;
+      background: #f0f2f5;
+      border: none;
+      border-radius: 20px;
+      padding: 10px 16px;
+      font-size: 16px;
+      color: #65676b;
+      cursor: text;
+      outline: none;
+    }
+    .post-input:hover { background: #e4e6eb; }
+
+    .post-actions {
+      display: flex;
+      border-top: 1px solid #e4e6eb;
+      padding-top: 4px;
+    }
+
+    .post-action-btn {
+      flex: 1;
+      padding: 8px 4px;
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #65676b;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s;
+    }
+    .post-action-btn:hover { background: #f0f2f5; }
+
+    .post-action-btn i { font-size: 18px; }
+    .post-action-btn .ic-red-txt   { color: #e41e3f; }
+    .post-action-btn .ic-green-txt { color: #45bd62; }
+    .post-action-btn .ic-yellow-txt { color: #f7b928; }
+
+    /* --- FEED CARDS --- */
+    .feed-card {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      padding: 12px 16px;
+      gap: 10px;
+    }
+
+    .card-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .card-user-info { flex: 1; }
+
+    .card-username {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1c1e21;
+      text-decoration: none;
+      display: block;
+    }
+    .card-username:hover { text-decoration: underline; }
+
+    .card-meta {
+      font-size: 12px;
+      color: #65676b;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .card-opts {
+      display: flex;
+      gap: 2px;
+    }
+
+    .card-opt-btn {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 18px;
+      color: #65676b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+    }
+    .card-opt-btn:hover { background: #f0f2f5; }
+
+    .card-text {
+      padding: 0 16px 12px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: #1c1e21;
+    }
+
+    /* Card image — real photos */
+    .card-photo {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Reactions bar */
+    .reactions-bar {
+      padding: 8px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e4e6eb;
+    }
+
+    .react-left {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .react-icon {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      margin-left: -4px;
+      border: 1.5px solid #fff;
+    }
+    .react-icon:first-child { margin-left: 0; }
+    .ri-like { background: #1877f2; }
+    .ri-heart { background: #e41e3f; }
+    .ri-haha  { background: #f7b928; }
+
+    .react-count { font-size: 15px; color: #65676b; margin-left: 6px; }
+
+    .react-right { font-size: 15px; color: #65676b; }
+
+    /* Card action buttons */
+    .card-actions {
+      display: flex;
+      padding: 4px 8px;
+    }
+
+    .card-action-btn {
+      flex: 1;
+      padding: 8px 4px;
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #65676b;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s;
+    }
+    .card-action-btn:hover { background: #f0f2f5; }
+    .card-action-btn i { font-size: 18px; }
+
+    /* ============================================================
+       RIGHT SIDEBAR
+    ============================================================ */
+    .right-sidebar {
+      padding: 16px 8px;
+      position: sticky;
+      top: 56px;
+      height: calc(100vh - 56px);
+      overflow-y: auto;
+    }
+    .right-sidebar::-webkit-scrollbar { display: none; }
+
+    .rs-section { margin-bottom: 20px; }
+
+    .rs-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .rs-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #1c1e21;
+    }
+
+    .rs-see-all {
+      font-size: 14px;
+      color: #1877f2;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .rs-see-all:hover { text-decoration: underline; }
+
+    /* Friend request */
+    .friend-req {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+
+    .friend-req-avatar {
+      width: 56px; height: 56px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .friend-req-info { flex: 1; }
+
+    .friend-req-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1c1e21;
+      margin-bottom: 2px;
+    }
+
+    .friend-req-mutual {
+      font-size: 13px;
+      color: #65676b;
+      margin-bottom: 2px;
+    }
+
+    .friend-req-time {
+      font-size: 12px;
+      color: #1877f2;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .friend-req-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-confirm {
+      flex: 1;
+      padding: 7px;
+      background: #1877f2;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-confirm:hover { background: #166fe5; }
+
+    .btn-delete {
+      flex: 1;
+      padding: 7px;
+      background: #e4e6eb;
+      color: #1c1e21;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-delete:hover { background: #d8dadf; }
+
+    /* Group chats */
+    .group-chat-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .group-chat-item:hover { background: #e4e6eb; }
+
+    .group-plus-btn {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: #e4e6eb;
+      border: none;
+      cursor: pointer;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1c1e21;
+    }
+
+    /* Contacts */
+    .contacts-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .contact-icon-btns { display: flex; gap: 2px; }
+
+    .contact-icon-btn {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 14px;
+      color: #65676b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .contact-icon-btn:hover { background: #e4e6eb; }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .contact-item:hover { background: #e4e6eb; }
+
+    .contact-avatar-wrap { position: relative; flex-shrink: 0; }
+
+    .contact-avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .online-dot {
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: #42b72a;
+      border: 2px solid #f0f2f5;
+    }
+
+    .contact-name {
+      font-size: 15px;
+      font-weight: 500;
+      color: #1c1e21;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================
+     NAVBAR
+============================= -->
+<nav class="fb-nav">
+
+  <!-- Left -->
+  <div class="nav-left">
+    <a href="#" class="fb-logo">f</a>
+    <div class="nav-search">
+      <i class="fa fa-search"></i>
+      <span>Search Facebook</span>
+    </div>
+  </div>
+
+  <!-- Center -->
+  <div class="nav-center">
+    <a href="#" class="nav-btn active" title="Home">
+      <i class="fa-solid fa-house"></i>
+    </a>
+    <a href="#" class="nav-btn" title="Friends">
+      <i class="fa-solid fa-user-group"></i>
+    </a>
+    <a href="#" class="nav-btn" title="Watch">
+      <i class="fa-solid fa-tv"></i>
+    </a>
+    <a href="#" class="nav-btn" title="Marketplace">
+      <i class="fa-solid fa-store"></i>
+    </a>
+    <a href="#" class="nav-btn" title="Gaming">
+      <i class="fa-solid fa-gamepad"></i>
+    </a>
+  </div>
+
+  <!-- Right -->
+  <div class="nav-right">
+    <a href="#" class="nav-circle-btn" title="Menu">
+      <i class="fa-solid fa-grip"></i>
+    </a>
+    <a href="#" class="nav-circle-btn" title="Messenger">
+      <i class="fa-brands fa-facebook-messenger"></i>
+    </a>
+    <div class="notif-wrap">
+      <a href="#" class="nav-circle-btn" title="Notifications">
+        <i class="fa-solid fa-bell"></i>
+      </a>
+      <span class="notif-badge">1</span>
+    </div>
+    <div class="user-avatar-nav"></div>
+  </div>
+</nav>
+
+<!-- ============================
+     PAGE BODY
+============================= -->
+<div class="page-body">
+
+  <!-- ============================
+       LEFT SIDEBAR
+  ============================= -->
+  <aside class="left-sidebar">
+
+    <!-- User -->
+    <div class="sb-user">
+      <div class="sb-user-avatar"></div>
+      <span class="sb-user-name">Yasir Saddique</span>
+    </div>
+
+    <a href="#" class="sb-item">
+      <div class="sb-icon ic-blue"><i class="fa-solid fa-user-group"></i></div>
+      <span class="sb-label">Friends</span>
+    </a>
+    <a href="#" class="sb-item">
+      <div class="sb-icon ic-gray"><i class="fa-solid fa-clock-rotate-left"></i></div>
+      <span class="sb-label">Memories</span>
+    </a>
+    <a href="#" class="sb-item">
+      <div class="sb-icon ic-purple"><i class="fa-solid fa-bookmark"></i></div>
+      <span class="sb-label">Saved</span>
+    </a>
+    <a href="#" class="sb-item">
+      <div class="sb-icon ic-blue"><i class="fa-solid fa-people-roof"></i></div>
+      <span class="sb-label">Groups</span>
+    </a>
+    <a href="#" class="sb-item">
+      <div class="sb-icon ic-red"><i class="fa-solid fa-film"></i></div>
+      <span class="sb-label">Reels</span>
+    </a>
+    <a href="#" class="sb-item">
+      <div class="sb-icon ic-orange"><i class="fa-solid fa-cart-shopping"></i></div>
+      <span class="sb-label">Marketplace</span>
+    </a>
+    <a href="#" class="sb-item">
+      <div class="sb-icon ic-teal"><i class="fa-solid fa-rss"></i></div>
+      <span class="sb-label">Feeds</span>
+    </a>
+    <a href="#" class="sb-item">
+      <div class="sb-icon ic-yellow"><i class="fa-solid fa-calendar-days"></i></div>
+      <span class="sb-label">Events</span>
+    </a>
+
+    <div class="sb-see-more">
+      <div class="sb-see-more-icon"><i class="fa-solid fa-chevron-down"></i></div>
+      <span>See more</span>
+    </div>
+
+    <hr class="sb-divider" />
+    <p class="sb-section-title">Your shortcuts</p>
+
+    <a href="#" class="sb-item">
+      <div class="sb-icon ic-gray"><i class="fa-solid fa-thumbtack"></i></div>
+      <span class="sb-label">Pinned Groups</span>
+    </a>
+    <a href="#" class="sb-item">
+      <div class="sb-icon ic-gray"><i class="fa-solid fa-flag"></i></div>
+      <span class="sb-label">Pages</span>
+    </a>
+
+    <hr class="sb-divider" />
+
+    <div class="sb-footer">
+      <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Advertising</a> ·
+      <a href="#">Ad Choices</a> · <a href="#">Cookies</a> · <a href="#">More</a><br>
+      Meta © 2025
+    </div>
+  </aside>
+
+  <!-- ============================
+       CENTER FEED
+  ============================= -->
+  <main class="center-feed">
+
+    <!-- STORIES -->
+    <div class="stories-row">
+
+      <!-- Create story -->
+      <div class="story-card story-create">
+        <div class="story-create-photo"></div>
+        <div class="story-create-btn-wrap">
+          <div class="story-plus">+</div>
+          <div class="story-create-label">Create story</div>
+        </div>
+      </div>
+
+      <!-- Story 1 — Ali -->
+      <div class="story-card story-real">
+        <img class="story-bg-img"
+          src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=112&h=196&fit=crop&crop=face"
+          alt="Ali story" />
+        <div class="story-overlay"></div>
+        <img class="story-avatar-ring"
+          src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=40&h=40&fit=crop&crop=face"
+          alt="Ali" />
+        <div class="story-name">Ali</div>
+      </div>
+
+      <!-- Story 2 — Sara -->
+      <div class="story-card story-real">
+        <img class="story-bg-img"
+          src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=112&h=196&fit=crop&crop=face"
+          alt="Sara story" />
+        <div class="story-overlay"></div>
+        <img class="story-avatar-ring"
+          src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop&crop=face"
+          alt="Sara" />
+        <div class="story-name">Sara</div>
+      </div>
+
+      <!-- Story 3 — Usman -->
+      <div class="story-card story-real">
+        <img class="story-bg-img"
+          src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=112&h=196&fit=crop&crop=face"
+          alt="Usman story" />
+        <div class="story-overlay"></div>
+        <img class="story-avatar-ring"
+          src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=40&h=40&fit=crop&crop=face"
+          alt="Usman" />
+        <div class="story-name">Usman</div>
+      </div>
+
+      <!-- Story 4 — Maria -->
+      <div class="story-card story-real">
+        <img class="story-bg-img"
+          src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=112&h=196&fit=crop&crop=face"
+          alt="Maria story" />
+        <div class="story-overlay"></div>
+        <img class="story-avatar-ring"
+          src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=40&h=40&fit=crop&crop=face"
+          alt="Maria" />
+        <div class="story-name">Maria</div>
+      </div>
+
+    </div><!-- end stories -->
+
+    <!-- POST BOX -->
+    <div class="post-box">
+      <div class="post-top">
+        <div class="post-user-avatar"></div>
+        <input class="post-input" type="text" placeholder="What's on your mind, Yasir?" readonly />
+      </div>
+      <div class="post-actions">
+        <button class="post-action-btn">
+          <i class="fa-solid fa-video ic-red-txt"></i> Live video
+        </button>
+        <button class="post-action-btn">
+          <i class="fa-solid fa-image ic-green-txt"></i> Photo/video
+        </button>
+        <button class="post-action-btn">
+          <i class="fa-solid fa-face-smile ic-yellow-txt"></i> Feeling
+        </button>
+      </div>
+    </div>
+
+    <!-- FEED CARD 1 — Ali Khan -->
+    <div class="feed-card">
+      <div class="card-top">
+        <img class="card-avatar"
+          src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=80&h=80&fit=crop&crop=face"
+          alt="Ali" />
+        <div class="card-user-info">
+          <a href="#" class="card-username">Ali Khan</a>
+          <div class="card-meta">
+            3 hours ago &nbsp;·&nbsp; <i class="fa-solid fa-earth-americas"></i>
+          </div>
+        </div>
+        <div class="card-opts">
+          <button class="card-opt-btn"><i class="fa-solid fa-ellipsis"></i></button>
+          <button class="card-opt-btn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+
+      <p class="card-text">
+        Had an amazing day at the mountains today! 🏔️ The view was breathtaking.
+        Sometimes you just need to disconnect and enjoy nature. 🌿
+      </p>
+
+      <!-- Real mountain photo -->
+      <img class="card-photo"
+        src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=680&h=360&fit=crop"
+        alt="Mountain view" />
+
+      <div class="reactions-bar">
+        <div class="react-left">
+          <div class="react-icon ri-like">👍</div>
+          <div class="react-icon ri-heart">❤️</div>
+          <div class="react-icon ri-haha">😆</div>
+          <span class="react-count">245</span>
+        </div>
+        <span class="react-right">18 comments &nbsp;·&nbsp; 5 shares</span>
+      </div>
+
+      <div class="card-actions">
+        <button class="card-action-btn">
+          <i class="fa-regular fa-thumbs-up"></i> Like
+        </button>
+        <button class="card-action-btn">
+          <i class="fa-regular fa-comment"></i> Comment
+        </button>
+        <button class="card-action-btn">
+          <i class="fa-solid fa-share"></i> Share
+        </button>
+      </div>
+    </div>
+
+    <!-- FEED CARD 2 — Sara Ahmed (text only post) -->
+    <div class="feed-card">
+      <div class="card-top">
+        <img class="card-avatar"
+          src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face"
+          alt="Sara" />
+        <div class="card-user-info">
+          <a href="#" class="card-username">Sara Ahmed</a>
+          <div class="card-meta">
+            5 hours ago &nbsp;·&nbsp; <i class="fa-solid fa-lock"></i>
+          </div>
+        </div>
+        <div class="card-opts">
+          <button class="card-opt-btn"><i class="fa-solid fa-ellipsis"></i></button>
+          <button class="card-opt-btn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+
+      <p class="card-text">
+        Just finished my final year project! 🎉 Four years of hard work finally paying off.
+        Grateful for all the support from family and friends. ❤️
+      </p>
+
+      <div class="reactions-bar">
+        <div class="react-left">
+          <div class="react-icon ri-like">👍</div>
+          <div class="react-icon ri-heart">❤️</div>
+          <span class="react-count">132</span>
+        </div>
+        <span class="react-right">42 comments</span>
+      </div>
+
+      <div class="card-actions">
+        <button class="card-action-btn">
+          <i class="fa-regular fa-thumbs-up"></i> Like
+        </button>
+        <button class="card-action-btn">
+          <i class="fa-regular fa-comment"></i> Comment
+        </button>
+        <button class="card-action-btn">
+          <i class="fa-solid fa-share"></i> Share
+        </button>
+      </div>
+    </div>
+
+    <!-- FEED CARD 3 — Usman with food photo -->
+    <div class="feed-card">
+      <div class="card-top">
+        <img class="card-avatar"
+          src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop&crop=face"
+          alt="Usman" />
+        <div class="card-user-info">
+          <a href="#" class="card-username">Usman Raza</a>
+          <div class="card-meta">
+            Yesterday &nbsp;·&nbsp; <i class="fa-solid fa-earth-americas"></i>
+          </div>
+        </div>
+        <div class="card-opts">
+          <button class="card-opt-btn"><i class="fa-solid fa-ellipsis"></i></button>
+          <button class="card-opt-btn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+
+      <p class="card-text">
+        Lahore food street tonight was INCREDIBLE 🍛🔥 If you haven't been, you're missing out!
+      </p>
+
+      <!-- Real food photo -->
+      <img class="card-photo"
+        src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=680&h=360&fit=crop"
+        alt="Food" />
+
+      <div class="reactions-bar">
+        <div class="react-left">
+          <div class="react-icon ri-like">👍</div>
+          <div class="react-icon ri-heart">❤️</div>
+          <div class="react-icon ri-haha">😆</div>
+          <span class="react-count">89</span>
+        </div>
+        <span class="react-right">7 comments &nbsp;·&nbsp; 3 shares</span>
+      </div>
+
+      <div class="card-actions">
+        <button class="card-action-btn">
+          <i class="fa-regular fa-thumbs-up"></i> Like
+        </button>
+        <button class="card-action-btn">
+          <i class="fa-regular fa-comment"></i> Comment
+        </button>
+        <button class="card-action-btn">
+          <i class="fa-solid fa-share"></i> Share
+        </button>
+      </div>
+    </div>
+
+  </main><!-- end center feed -->
+
+  <!-- ============================
+       RIGHT SIDEBAR
+  ============================= -->
+  <aside class="right-sidebar">
+
+    <!-- Friend Requests -->
+    <div class="rs-section">
+      <div class="rs-header">
+        <span class="rs-title">Friend requests</span>
+        <a href="#" class="rs-see-all">See all</a>
+      </div>
+
+      <div class="friend-req">
+        <img class="friend-req-avatar"
+          src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&crop=face"
+          alt="Anwar" />
+        <div class="friend-req-info">
+          <div class="friend-req-name">Anwar Lilla</div>
+          <div class="friend-req-mutual">3 mutual friends</div>
+          <div class="friend-req-time">3w ●</div>
+          <div class="friend-req-btns">
+            <button class="btn-confirm">Confirm</button>
+            <button class="btn-delete">Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Group Chats -->
+    <div class="rs-section">
+      <div class="rs-header">
+        <span class="rs-title">Group chats</span>
+      </div>
+      <div class="group-chat-item">
+        <button class="group-plus-btn"><i class="fa-solid fa-plus"></i></button>
+        <span>Create group chat</span>
+      </div>
+    </div>
+
+    <!-- Contacts -->
+    <div class="rs-section">
+      <div class="contacts-header">
+        <span class="rs-title">Contacts</span>
+        <div class="contact-icon-btns">
+          <button class="contact-icon-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+          <button class="contact-icon-btn"><i class="fa-solid fa-ellipsis"></i></button>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-avatar-wrap">
+          <img class="contact-avatar"
+            src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=40&h=40&fit=crop&crop=face"
+            alt="Ali" />
+          <span class="online-dot"></span>
+        </div>
+        <span class="contact-name">Ali Khan</span>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-avatar-wrap">
+          <img class="contact-avatar"
+            src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop&crop=face"
+            alt="Sara" />
+          <span class="online-dot"></span>
+        </div>
+        <span class="contact-name">Sara Ahmed</span>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-avatar-wrap">
+          <img class="contact-avatar"
+            src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=40&h=40&fit=crop&crop=face"
+            alt="Usman" />
+        </div>
+        <span class="contact-name">Usman Raza</span>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-avatar-wrap">
+          <img class="contact-avatar"
+            src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=40&h=40&fit=crop&crop=face"
+            alt="Maria" />
+          <span class="online-dot"></span>
+        </div>
+        <span class="contact-name">Maria Farooq</span>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-avatar-wrap">
+          <img class="contact-avatar"
+            src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face"
+            alt="Hamza" />
+        </div>
+        <span class="contact-name">Hamza Malik</span>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-avatar-wrap">
+          <img class="contact-avatar"
+            src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=40&h=40&fit=crop&crop=face"
+            alt="Zara" />
+          <span class="online-dot"></span>
+        </div>
+        <span class="contact-name">Zara Sheikh</span>
+      </div>
+
+    </div><!-- end contacts -->
+
+  </aside>
+
+</div><!-- end page-body -->
+
+</body>
+</html>
